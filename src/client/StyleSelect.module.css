@@ -1,0 +1,116 @@
+/* Flat chip trigger matching the sibling access-mode and model selects
+   (PermissionSelect.module.css / ModelSelect.module.css): 28px, transparent
+   bg, secondary label tone, caption chevron that rotates. The Menu primitive
+   supplies the dropdown surface, so nothing here styles a popover. */
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 220px;
+  height: 28px;
+  padding: 0 4px 0 8px;
+  border: none;
+  /* Rounded chip chrome, matching the sibling permission trigger. */
+  border-radius: 24px;
+  outline: none;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.trigger:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.trigger:focus-visible {
+  box-shadow: 0 0 0 2px var(--dsw-alias-border-l3);
+}
+
+.trigger:disabled {
+  color: var(--dsw-alias-label-dimmed);
+  cursor: default;
+}
+
+.triggerLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* PingFang/YaHei Han glyphs occupy more of the em box than the model's Latin
+   name. One pixel down gives the two adjacent controls the same optical size
+   while their 20px line boxes remain perfectly baseline-aligned. */
+.triggerLabelCjk {
+  font-size: 12px;
+}
+
+/* Command-palette row: stable primary name plus a quiet one-line summary. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.optionName {
+  flex: none;
+  max-width: 42%;
+  overflow: hidden;
+  color: var(--dsw-alias-label-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionDescription {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dsw-alias-label-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The command palette is 14/22. CJK glyphs look a step larger at that nominal
+   size, so keep its 22px row rhythm and optically match it at 13px. */
+.optionCjk {
+  font-size: 13px;
+}
+
+/* Quiet badge marking the answer mode a new session starts on. */
+.optionBadge {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-caption);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.chevron {
+  /* inline-flex, not inline: reserves baseline descent under the svg so it
+     stays centered in the 28px trigger. */
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--dsw-alias-label-caption);
+  transition: transform 120ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.error {
+  color: var(--dsw-alias-state-error-primary);
+  font-size: 12px;
+  line-height: 18px;
+}
