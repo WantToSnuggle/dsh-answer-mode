@@ -128,13 +128,19 @@ browser loader requires the CommonJS client bundle to remain at `lib/client.js`.
 
 ## Publishing
 
-Publishing is driven by [GitHub Actions](.github/workflows/publish.yml) using
-npm Trusted Publishing (OIDC). A `v*` tag runs the complete release gate and
-publishes the matching package version.
+The built `lib/` output is committed, so the plugin installs straight from GitHub
+with no local build step:
 
 ```sh
+dsh plugin --profile web add github:WantToSnuggle/dsh-answer-mode
+```
+
+To publish on npm, log in first and then:
+
+```sh
+npm run dist        # typecheck + tests + build + publint
 npm version patch   # or minor / major
-git push --follow-tags
+npm publish
 ```
 
 ## License

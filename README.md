@@ -190,12 +190,18 @@ pnpm run dist
 
 ## 发布
 
-发布由 [GitHub Actions](.github/workflows/publish.yml) 和 npm Trusted Publishing（OIDC）完成，不需要长期 npm token。
-推送 `v*` 标签后，流水线会执行类型检查、测试、构建、发布检查、版本校验和 npm 发布。
+仓库里提交了构建产物 `lib/`，因此可以直接从 GitHub 安装，无需本地构建：
 
 ```sh
+dsh plugin --profile web add github:WantToSnuggle/dsh-answer-mode
+```
+
+发布到 npm 前需要先 `npm login`，然后：
+
+```sh
+npm run dist        # 类型检查 + 测试 + 构建 + publint
 npm version patch   # 也可以使用 minor / major
-git push --follow-tags
+npm publish
 ```
 
 ## 许可证
