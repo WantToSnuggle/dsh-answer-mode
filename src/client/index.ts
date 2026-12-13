@@ -55,12 +55,14 @@ function apply(ctx: ClientCtx): void {
     return ctx.slots.register({
       name: 'conversation.input.left',
       id: 'answer-mode',
-      // Deliberately lower than dsh-composer-tray's -1000000: that plugin
-      // folds every entry registered AFTER its own seat into a collapsed
-      // floating tray (display: none), so any positive order disappears from
-      // the tool row. Sitting ahead of it keeps the selector inline, exactly
-      // where a plain install without the tray would put it.
-      order: -1000001,
+      // Sits AFTER dsh-composer-tray's -1000000 seat on purpose: that plugin
+      // collects every later entry of this slot into the panel behind its
+      // chevron, so the selector lives inside the tray instead of holding its
+      // own cell in the tool row. Slot entries are sorted ascending by
+      // `order`, so anything above -1000000 is collected. Without the tray
+      // installed the entry simply renders inline, so a plain install still
+      // shows the selector.
+      order: 30,
       locale: NS,
       inject: (sessionId = '') => ({
         chooseValue: async (kind: 'style' | 'method', value: string): Promise<string | null> => {

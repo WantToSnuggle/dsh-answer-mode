@@ -183,6 +183,11 @@ export function StyleSelect(props: StyleSelectProps): ReactNode {
     items,
     selectedId: currentId,
     side: 'top',
+    // The menu floats out of the composer card. Portal it to the document body
+    // so it keeps its own stacking and geometry even when dsh-composer-tray
+    // has collected this entry into its panel and is writing inline
+    // position/visibility onto the entry root.
+    portal: true,
     onSelect: select,
     onClose: () => { setOpen(false) },
     footer,
