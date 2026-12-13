@@ -4,8 +4,9 @@
 
 > A modified fork of [`null-object-0000/dsh-output-style`](https://github.com/null-object-0000/dsh-output-style) (Apache-2.0).
 > Changes: (1) a configurable **new-session default** answer mode, set from the bottom of the selector and stored in the
-> profile config so it survives restarts; (2) the selector registers at slot order `-1000001` so `dsh-composer-tray`
-> cannot fold it into its collapsed tray; (3) the package name and plugin id are `dsh-answer-mode`, so it can be installed
+> profile config so it survives restarts; (2) the selector registers at slot order `30` so `dsh-composer-tray`
+> collects it into its tray instead of giving it a cell of its own (without the tray it renders inline as before);
+> (3) the package name and plugin id are `dsh-answer-mode`, so it can be installed
 > alongside the original. Original copyright belongs to the upstream author; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Session-scoped answer modes for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).

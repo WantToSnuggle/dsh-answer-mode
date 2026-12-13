@@ -4,7 +4,7 @@
 
 > 本仓库是 [`null-object-0000/dsh-output-style`](https://github.com/null-object-0000/dsh-output-style) 的修改版（Apache-2.0）。
 > 相对上游的改动：① 增加「新建会话默认回答方式」——可在选择器底部设置，写入 profile 配置，重启与新建会话后仍然生效；
-> ② 选择器的槽位顺序改为 `-1000001`，避免被 `dsh-composer-tray` 折叠进托盘而看不见；
+> ② 选择器改为排进 `dsh-composer-tray` 的托盘（槽位顺序 `30`），输入框工具行不再单独占一格；未装托盘时自动原地显示；
 > ③ 包名与插件 id 改为 `dsh-answer-mode`，可与上游版本并存安装。原始版权归原作者所有，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的会话级回答方式插件。
