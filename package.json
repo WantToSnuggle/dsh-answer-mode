@@ -40,8 +40,8 @@
   ],
   "scripts": {
     "build": "tsdown",
-    "dist": "pnpm run build && pnpm publint",
-    "prepublishOnly": "pnpm run dist",
+    "dist": "npm run build && publint --pack npm",
+    "prepublishOnly": "npm run dist",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "oxlint"
