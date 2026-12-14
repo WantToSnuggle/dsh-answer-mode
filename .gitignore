@@ -2,7 +2,9 @@ node_modules/
 .pnpm-store/
 .corepack-cache/
 .npm-cache-tmp/
+.npmcache/
 # lib/ is committed on purpose: `dsh plugin add github:<owner>/<repo>`
 # installs straight from the repository and runs no build step.
 *.log
 .DS_Store
+AGENTS.md

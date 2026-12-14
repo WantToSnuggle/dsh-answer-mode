@@ -1,6 +1,6 @@
 {
   "name": "dsh-answer-mode",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Single-select answer modes for DeepSeek Harness, with a configurable new-session default.",
   "author": "WantToSnuggle",
   "contributors": [

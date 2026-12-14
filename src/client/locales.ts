@@ -28,8 +28,8 @@ export const DICT_ZH: Record<string, string> = {
   'method.rubber-duck': '橡皮鸭',
   'method.rubber-duck.description': '通过追问，帮我发现哪里没想清楚',
   'error.failed': '切换失败',
-  'default.badge': '新会话默认',
-  'default.set': '设为新会话默认',
+  'default.badge': '默认',
+  'default.set': '把「{mode}」设为新会话默认',
 }
 
 export const DICT_EN: Record<string, string> = {
@@ -55,6 +55,6 @@ export const DICT_EN: Record<string, string> = {
   'method.rubber-duck': 'Rubber duck',
   'method.rubber-duck.description': 'Question my reasoning until the unclear part appears',
   'error.failed': 'Failed to switch',
-  'default.badge': 'New-session default',
-  'default.set': 'Use for new sessions',
+  'default.badge': 'Default',
+  'default.set': 'Use “{mode}” for new sessions',
 }

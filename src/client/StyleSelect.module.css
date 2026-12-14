@@ -36,6 +36,19 @@
   cursor: default;
 }
 
+/* 前缀图标说明当前选中的是哪一类（表达方式 / 思考引导），
+   光看名字无法区分这两类。 */
+.triggerIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--dsw-alias-label-caption);
+}
+
+.triggerIcon svg {
+  width: 14px;
+  height: 14px;
+}
+
 .triggerLabel {
   min-width: 0;
   overflow: hidden;
@@ -43,56 +56,51 @@
   white-space: nowrap;
 }
 
-/* PingFang/YaHei Han glyphs occupy more of the em box than the model's Latin
-   name. One pixel down gives the two adjacent controls the same optical size
-   while their 20px line boxes remain perfectly baseline-aligned. */
-.triggerLabelCjk {
-  font-size: 12px;
-}
-
-/* Command-palette row: stable primary name plus a quiet one-line summary. */
+/* 单行行内容：图标在行首（由 Menu 的 icon 槽渲染），这里只剩名字与徽标。
+   描述不再常驻，改由悬停气泡给出，八项才能在一屏内扫完。 */
 .option {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  min-width: 0;
+  /* 单行后菜单宽度改由名字撑开，最长的英文名也撑不到原两列布局的宽度；
+     给一个下限，免得八项挤成一条窄柱。 */
+  min-width: 168px;
 }
 
+/* 当前选中项的名字用主色 + 中等字重，未选中降到次级色：
+   Menu 自带的勾选标记在行尾，扫一眼列表时不容易定位到"我现在是哪个"。 */
 .optionName {
-  flex: none;
-  max-width: 42%;
-  overflow: hidden;
-  color: var(--dsw-alias-label-primary);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.optionDescription {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-label-secondary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* The command palette is 14/22. CJK glyphs look a step larger at that nominal
-   size, so keep its 22px row rhythm and optically match it at 13px. */
-.optionCjk {
-  font-size: 13px;
+.optionCurrent .optionName {
+  color: var(--dsw-alias-label-primary);
+  font-weight: 600;
 }
 
-/* Quiet badge marking the answer mode a new session starts on. */
-.optionBadge {
+/* Footer action: a single full-width sentence, allowed to use the whole row. */
+.footerAction {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Quiet badge marking the answer mode a new session starts on. */.optionBadge {
   flex: 0 0 auto;
   margin-left: auto;
-  padding: 0 6px;
-  border-radius: 8px;
+  padding: 0 5px;
+  border-radius: 7px;
   background: var(--dsw-alias-interactive-bg-hover);
   color: var(--dsw-alias-label-caption);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 11px;
+  line-height: 16px;
   white-space: nowrap;
 }
 

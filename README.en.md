@@ -13,7 +13,8 @@ Session-scoped answer modes for [DeepSeek Harness](https://github.com/deepseek-a
 One selector offers presentation styles and guided conversation methods as a
 single choice. A new choice replaces the previous one; none of them change the
 model, permissions, tools, Plan, or Goal.
-The menu groups choices under **Presentation** and **Thinking guidance**.
+The menu groups choices under **Presentation** and **Thinking guidance**. Each row is a
+single line with an icon and a name; hovering a row shows that mode's full description.
 
 Output styles (choose one):
 
@@ -72,8 +73,8 @@ Then restart `dsh web`.
 - `/default <kind:value>` — set it (e.g. `/default style:eli5`); `/default off` restores `style:default`.
 - The composer dropdown submits the same `/style` and `/method` commands.
 
-The bottom of the selector menu holds **Set as new-session default**: pick a mode, click it, and every
-session created afterwards starts on that mode. The value is written to this plugin's own profile config row
+The bottom of the selector menu holds **Use "X" for new sessions**, where X is the mode currently selected:
+click it and every session created afterwards starts on that mode. The value is written to this plugin's own profile config row
 (`config.defaultMode`), so it survives a DSH restart.
 
 Individual answer modes are not registered as separate slash commands, so they
