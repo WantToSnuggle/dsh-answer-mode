@@ -264,7 +264,7 @@ export function apply(ctx: Context, config: Config = {}): void {
     commandCtx.commands.register({
       name: STYLE_COMMAND,
       description: 'Switch the model output style for this session',
-      input: { hint: '<default|adhd|eli5|bluf|layers|off>' },
+      input: { hint: '<default|adhd|eli5|bluf|layers|terse|evidence|off>' },
       handler: ({ agent, rawInput }) => {
         const input = parseStyleInput(rawInput)
         if (input.kind === 'none') return { kind: 'success', text: listLine(sessionEvents(agent.session)) }
@@ -276,7 +276,7 @@ export function apply(ctx: Context, config: Config = {}): void {
     commandCtx.commands.register({
       name: METHOD_COMMAND,
       description: 'Switch the guided conversation method for this session',
-      input: { hint: '<interview|feynman|rubber-duck|off>' },
+      input: { hint: '<interview|feynman|rubber-duck|red-team|off>' },
       handler: ({ agent, rawInput }) => {
         const input = parseMethodInput(rawInput)
         if (input.kind === 'none') return { kind: 'success', text: listMethodLine(sessionEvents(agent.session)) }

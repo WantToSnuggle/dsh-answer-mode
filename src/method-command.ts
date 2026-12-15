@@ -16,7 +16,7 @@ export const METHOD_COMMAND_ALIASES = Object.freeze({
 } satisfies Record<string, ConversationMethodId>)
 
 /** Commands on the other guidance axis. A successful one disables the method. */
-const STYLE_COMMAND_NAMES = new Set(['style', 'eli5', 'adhd', 'bluf', 'layers'])
+const STYLE_COMMAND_NAMES = new Set(['style', 'eli5', 'adhd', 'bluf', 'layers', 'terse', 'evidence'])
 
 export type MethodInput =
   | { kind: 'none' }
@@ -52,7 +52,7 @@ export function applyMethodEvent(state: MethodFoldState, event: SessionEvent): M
     if (target === undefined && STYLE_COMMAND_NAMES.has(event.data.name)) {
       const args = (event.data.args ?? '').trim()
       const isValidStyleSwitch = event.data.name === 'style'
-        ? ['off', 'default', 'adhd', 'adhd-friendly', 'eli5', 'bluf', 'layers'].includes(args)
+        ? ['off', 'default', 'adhd', 'adhd-friendly', 'eli5', 'bluf', 'layers', 'terse', 'evidence'].includes(args)
         : args === ''
       if (isValidStyleSwitch) target = 'off'
     }

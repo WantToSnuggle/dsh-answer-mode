@@ -35,20 +35,20 @@ export interface OutputStyleView {
 /** Validates the `outputStyle` projection's wire payload before it leaves the host. */
 export const outputStyleViewSchema = zod.object({
   options: zod.array(zod.object({
-    value: zod.enum(['default', 'adhd-friendly', 'eli5', 'bluf', 'layers']),
+    value: zod.enum(['default', 'adhd-friendly', 'eli5', 'bluf', 'layers', 'terse', 'evidence']),
     name: zod.string().min(1),
     description: zod.string().min(1),
   })),
-  current: zod.enum(['default', 'adhd-friendly', 'eli5', 'bluf', 'layers']),
+  current: zod.enum(['default', 'adhd-friendly', 'eli5', 'bluf', 'layers', 'terse', 'evidence']),
   defaultMode: zod.string().min(1),
 })
 
 /** Validates the `outputStyle` projection's persisted fold state. */
 export const styleFoldStateSchema = zod.object({
-  current: zod.enum(['default', 'adhd-friendly', 'eli5', 'bluf', 'layers']),
+  current: zod.enum(['default', 'adhd-friendly', 'eli5', 'bluf', 'layers', 'terse', 'evidence']),
   pending: zod.object({
     commandId: zod.string().min(1),
-    target: zod.enum(['default', 'adhd-friendly', 'eli5', 'bluf', 'layers']),
+    target: zod.enum(['default', 'adhd-friendly', 'eli5', 'bluf', 'layers', 'terse', 'evidence']),
   }).nullable(),
 })
 
@@ -65,18 +65,18 @@ export interface ConversationMethodView {
 
 export const conversationMethodViewSchema = zod.object({
   options: zod.array(zod.object({
-    value: zod.enum(['off', 'interview', 'feynman', 'rubber-duck']),
+    value: zod.enum(['off', 'interview', 'feynman', 'rubber-duck', 'red-team']),
     name: zod.string().min(1),
     description: zod.string().min(1),
   })),
-  current: zod.enum(['off', 'interview', 'feynman', 'rubber-duck']),
+  current: zod.enum(['off', 'interview', 'feynman', 'rubber-duck', 'red-team']),
 })
 
 export const methodFoldStateSchema = zod.object({
-  current: zod.enum(['off', 'interview', 'feynman', 'rubber-duck']),
+  current: zod.enum(['off', 'interview', 'feynman', 'rubber-duck', 'red-team']),
   pending: zod.object({
     commandId: zod.string().min(1),
-    target: zod.enum(['off', 'interview', 'feynman', 'rubber-duck']),
+    target: zod.enum(['off', 'interview', 'feynman', 'rubber-duck', 'red-team']),
   }).nullable(),
 })
 

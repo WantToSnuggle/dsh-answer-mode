@@ -31,6 +31,7 @@ describe('conversation methods', () => {
   it('parses listing, switches, off aliases, and unknown values', () => {
     expect(parseMethodInput('')).toEqual({ kind: 'none' })
     expect(parseMethodInput('interview')).toEqual({ kind: 'switch', id: 'interview' })
+    expect(parseMethodInput('red-team')).toEqual({ kind: 'switch', id: 'red-team' })
     expect(parseMethodInput('normal')).toEqual({ kind: 'switch', id: 'off' })
     expect(parseMethodInput('off')).toEqual({ kind: 'switch', id: 'off' })
     expect(parseMethodInput('mystery')).toEqual({ kind: 'unknown', name: 'mystery' })
@@ -59,6 +60,26 @@ describe('conversation methods', () => {
     expect(applyMethodEvent(parked, commandDone('s1', 'success'))).toEqual({ current: 'off', pending: null })
   })
 
+  it('commits red-team, and clears it on a terse or evidence style switch', () => {
+    const events = [
+      commandRun('m1', 'red-team'),
+      commandDone('m1', 'success'),
+    ]
+    expect(foldMethodState(events)).toEqual({ current: 'red-team', pending: null })
+
+    const parked = applyMethodEvent({ current: 'red-team', pending: null }, commandRun('s1', 'terse', 'style'))
+    expect(parked).toEqual({ current: 'red-team', pending: { commandId: 's1', target: 'off' } })
+    expect(applyMethodEvent(parked, commandDone('s1', 'success'))).toEqual({ current: 'off', pending: null })
+
+    const evidenceParked = applyMethodEvent({ current: 'red-team', pending: null }, commandRun('s2', 'evidence', 'style'))
+    expect(evidenceParked).toEqual({ current: 'red-team', pending: { commandId: 's2', target: 'off' } })
+  })
+
+  it('ignores an unknown style name instead of clearing the method', () => {
+    const state = { current: 'red-team', pending: null }
+    expect(applyMethodEvent(state, commandRun('s3', 'mystery', 'style'))).toBe(state)
+  })
+
   it('reconstructs feynman to default and feynman to eli5 as single selections', () => {
     const feynmanThenDefault = [
       commandRun('m1', '', 'feynman'),
@@ -84,5 +105,17 @@ describe('conversation methods', () => {
       expect(method.prompt).not.toContain('/style')
       expect(method.prompt).not.toContain('plan mode')
     }
+  })
+
+  it('gives red-team the objection-first shape', () => {
+    const prompt = CONVERSATION_METHODS['red-team'].prompt
+    expect(prompt).toContain('strongest objection')
+    expect(prompt).toContain('never a strawman')
+    expect(prompt).toContain('most fragile assumption')
+    expect(prompt).toContain('most dangerous dependency')
+    expect(prompt).toContain('six months from now')
+    expect(prompt).toContain('early signal')
+    expect(prompt).toContain('smallest check')
+    expect(prompt).toContain('what evidence would change your mind')
   })
 })

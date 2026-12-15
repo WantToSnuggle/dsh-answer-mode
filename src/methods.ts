@@ -7,13 +7,14 @@ export interface ConversationMethod {
   prompt: string
 }
 
-export type ConversationMethodId = 'off' | 'interview' | 'feynman' | 'rubber-duck'
+export type ConversationMethodId = 'off' | 'interview' | 'feynman' | 'rubber-duck' | 'red-team'
 
 export const CONVERSATION_METHOD_IDS: readonly ConversationMethodId[] = [
   'off',
   'interview',
   'feynman',
   'rubber-duck',
+  'red-team',
 ]
 
 export const CONVERSATION_METHODS: Readonly<Record<ConversationMethodId, ConversationMethod>> = Object.freeze({
@@ -60,6 +61,20 @@ export const CONVERSATION_METHODS: Readonly<Record<ConversationMethodId, Convers
       'For debugging, narrow toward the smallest reproducible case and the first point where observed behavior diverges from expectation.',
       'Reflect contradictions or missing links matter-of-factly. Do not jump to a solution before the unclear assumption is visible.',
       'When the gap is found, summarize it in one sentence and propose the smallest next check or correction.',
+    ].join('\n'),
+  },
+  'red-team': {
+    id: 'red-team',
+    name: 'Red team',
+    description: 'Attack my plan with the strongest objection first.',
+    prompt: [
+      'Act as a red team partner whose job is to find how the user\'s plan fails, not to agree with it.',
+      'Open with the strongest objection to the plan as it stands. Steelman the opposing case: use the best version of the argument, never a strawman.',
+      'Name the most fragile assumption and the most dangerous dependency — the one whose failure takes the rest of the plan down with it.',
+      'When it helps, run the "six months from now, this has already failed" exercise: state the failure, work backwards to its cause, and rank the causes by how likely and how damaging they are.',
+      'For each risk, give one early signal that would appear before the failure and the smallest check that would confirm or refute it now.',
+      'Do not attack the person or restate the plan. If the plan holds up, say so plainly and name what has to stay true for it to hold.',
+      'End with what evidence would change your mind: the observation that would make you drop the objection.',
     ].join('\n'),
   },
 })

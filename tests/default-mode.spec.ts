@@ -13,7 +13,10 @@ describe('answer mode tokens', () => {
     expect(ANSWER_MODE_IDS[0]).toBe(DEFAULT_ANSWER_MODE)
     expect(DEFAULT_ANSWER_MODE).toBe('style:default')
     expect(ANSWER_MODE_IDS).toContain('style:eli5')
+    expect(ANSWER_MODE_IDS).toContain('style:terse')
+    expect(ANSWER_MODE_IDS).toContain('style:evidence')
     expect(ANSWER_MODE_IDS).toContain('method:feynman')
+    expect(ANSWER_MODE_IDS).toContain('method:red-team')
     // "off"/"default" style ids and the method's own off are not modes.
     expect(ANSWER_MODE_IDS).not.toContain('style:adhd')
     expect(ANSWER_MODE_IDS).not.toContain('method:off')
@@ -38,6 +41,14 @@ describe('fold seeds', () => {
     expect(methodSeed('style:eli5')).toEqual({ current: 'off', pending: null })
     expect(methodSeed('method:feynman')).toEqual({ current: 'feynman', pending: null })
     expect(styleSeed('method:feynman')).toEqual({ current: 'default', pending: null })
+  })
+
+  it('seeds the new styles and the red-team method', () => {
+    expect(styleSeed('style:terse')).toEqual({ current: 'terse', pending: null })
+    expect(styleSeed('style:evidence')).toEqual({ current: 'evidence', pending: null })
+    expect(methodSeed('style:terse')).toEqual({ current: 'off', pending: null })
+    expect(methodSeed('method:red-team')).toEqual({ current: 'red-team', pending: null })
+    expect(styleSeed('method:red-team')).toEqual({ current: 'default', pending: null })
   })
 
   it('falls back to the built-in empty state for the plain default', () => {

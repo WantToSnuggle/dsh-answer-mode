@@ -29,7 +29,7 @@ export const STYLE_COMMAND_ALIASES = Object.freeze({
 } satisfies Record<string, OutputStyleId>)
 
 /** Commands on the other guidance axis. A successful one disables output style. */
-const METHOD_COMMAND_NAMES = new Set(['method', 'interview', 'feynman', 'rubber-duck'])
+const METHOD_COMMAND_NAMES = new Set(['method', 'interview', 'feynman', 'rubber-duck', 'red-team'])
 
 /** One strict parse of a `/style` input line. */
 export type StyleInput =
@@ -89,7 +89,7 @@ export function applyStyleEvent(state: StyleFoldState, event: SessionEvent): Sty
     if (target === undefined && METHOD_COMMAND_NAMES.has(event.data.name)) {
       const args = (event.data.args ?? '').trim()
       const isValidMethodSwitch = event.data.name === 'method'
-        ? ['off', 'default', 'normal', 'interview', 'feynman', 'rubber-duck'].includes(args)
+        ? ['off', 'default', 'normal', 'interview', 'feynman', 'rubber-duck', 'red-team'].includes(args)
         : args === ''
       if (isValidMethodSwitch) target = 'default'
     }

@@ -38,6 +38,8 @@ describe('parseStyleInput', () => {
     expect(parseStyleInput('adhd')).toEqual({ kind: 'switch', id: 'adhd-friendly' })
     expect(parseStyleInput('eli5')).toEqual({ kind: 'switch', id: 'eli5' })
     expect(parseStyleInput('layers')).toEqual({ kind: 'switch', id: 'layers' })
+    expect(parseStyleInput('terse')).toEqual({ kind: 'switch', id: 'terse' })
+    expect(parseStyleInput('evidence')).toEqual({ kind: 'switch', id: 'evidence' })
     expect(parseStyleInput('bogus')).toEqual({ kind: 'unknown', name: 'bogus' })
   })
 })
@@ -72,6 +74,25 @@ describe('applyStyleEvent / foldStyleState', () => {
     const parked = applyStyleEvent(active, commandRun('m1', 'interview', 'method'))
     expect(parked).toEqual({ current: 'bluf', pending: { commandId: 'm1', target: 'default' } })
     expect(applyStyleEvent(parked, commandDone('m1', 'success'))).toEqual({ current: 'default', pending: null })
+  })
+
+  it('commits terse and evidence, and clears them on a red-team method switch', () => {
+    const events = [
+      commandRun('c1', 'terse'),
+      commandDone('c1', 'success'),
+      commandRun('c2', 'evidence'),
+      commandDone('c2', 'success'),
+    ]
+    expect(foldStyleState(events)).toEqual({ current: 'evidence', pending: null })
+
+    const parked = applyStyleEvent({ current: 'evidence', pending: null }, commandRun('m1', 'red-team', 'method'))
+    expect(parked).toEqual({ current: 'evidence', pending: { commandId: 'm1', target: 'default' } })
+    expect(applyStyleEvent(parked, commandDone('m1', 'success'))).toEqual({ current: 'default', pending: null })
+  })
+
+  it('ignores an unknown method name instead of clearing the style', () => {
+    const state = { current: 'terse', pending: null }
+    expect(applyStyleEvent(state, commandRun('m2', 'mystery', 'method'))).toBe(state)
   })
 
   it('ignores unrelated events and returns the same reference', () => {

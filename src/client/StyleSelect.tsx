@@ -4,7 +4,10 @@ import type { ReactNode } from 'react'
 import clsx from 'clsx'
 import {
   IconChevronDownOutlineRegular,
+  IconCompactOutlineRegular,
+  IconDislikeOutlineRegular,
   IconFlatListOutlineRegular,
+  IconInspectOutlineRegular,
   IconLayersOutlineRegular,
   IconLightOutlineRegular,
   IconListPenOutlineRegular,
@@ -56,9 +59,12 @@ const MODE_ICONS: Record<string, ModeIcon> = {
   'style:adhd-friendly': IconPlayOutlineRegular,
   'style:bluf': IconRightUpOutlineRegular,
   'style:layers': IconLayersOutlineRegular,
+  'style:terse': IconCompactOutlineRegular,
+  'style:evidence': IconInspectOutlineRegular,
   'method:interview': IconUsersOutlineRegular,
   'method:feynman': IconListPenOutlineRegular,
   'method:rubber-duck': IconLightOutlineRegular,
+  'method:red-team': IconDislikeOutlineRegular,
 }
 
 export interface StyleSelectProps {
@@ -99,9 +105,12 @@ function answerModeOptions(
     ['style', 'adhd-friendly'],
     ['style', 'bluf'],
     ['style', 'layers'],
+    ['style', 'terse'],
+    ['style', 'evidence'],
     ['method', 'interview'],
     ['method', 'feynman'],
     ['method', 'rubber-duck'],
+    ['method', 'red-team'],
   ]
   return order.flatMap(([kind, value]) => {
     const option = (kind === 'style' ? styles : methods).get(value)
@@ -139,7 +148,7 @@ export function StyleSelect(props: StyleSelectProps): ReactNode {
   const badgeLabel = t?.('default.badge') ?? 'Default'
   const itemOf = (option: AnswerModeOption): MenuEntry => {
     const Icon = MODE_ICONS[option.id]
-    // 单行只留名字：描述收进悬停气泡，八项才排得进一屏。
+    // 单行只留名字：描述收进悬停气泡，十一项才排得进一屏。
     const row = h('span', { className: clsx(css.option, option.id === currentId && css.optionCurrent) },
       h('span', { className: css.optionName }, option.name),
       // The row a brand-new session starts on carries a quiet badge, so the
@@ -224,7 +233,7 @@ export function StyleSelect(props: StyleSelectProps): ReactNode {
     items,
     selectedId: currentId,
     side: 'top',
-    // 行高收一档：八项都带一行描述，标准行高会把菜单拉到贴近屏幕高度。
+    // 行高收一档：十一项菜单，标准行高会把它拉到贴近屏幕高度。
     dense: true,
     // The menu floats out of the composer card. Portal it to the document body
     // so it keeps its own stacking and geometry even when dsh-composer-tray

@@ -43,3 +43,32 @@ describe('I Have ADHD adaptation', () => {
     expect(I_HAVE_ADHD_SOURCE_REVISION).toMatch(/^[0-9a-f]{40}$/)
   })
 })
+
+describe('terse and evidence styles', () => {
+  it('keeps terse result-first, capped, and verbatim for technical text', () => {
+    const prompt = OUTPUT_STYLES.terse.prompt
+    expect(prompt).toContain('in the first sentence')
+    expect(prompt).toContain('at most five bullet points')
+    expect(prompt).toContain('Delete preamble, restatement of the question, and closing pleasantries')
+    expect(prompt).toContain('Keep code, commands, file paths, identifiers, and error messages exactly as they are')
+    expect(prompt).toContain('Expand only when the user asks a follow-up')
+  })
+
+  it('makes evidence label its basis without calling extra tools', () => {
+    const prompt = OUTPUT_STYLES.evidence.prompt
+    expect(prompt).toContain('file:line')
+    expect(prompt).toContain('command output')
+    expect(prompt).toContain('the user\'s own words')
+    expect(prompt).toContain('inference')
+    expect(prompt).toContain('unverified')
+    expect(prompt).toContain('Do not call extra tools just to produce a label')
+  })
+
+  it('leaves activation, persistence, and agent modes to DSH', () => {
+    for (const id of ['terse', 'evidence'] as const) {
+      expect(OUTPUT_STYLES[id].prompt).not.toContain('/style')
+      expect(OUTPUT_STYLES[id].prompt).not.toContain('plan mode')
+      expect(OUTPUT_STYLES[id].prompt).not.toContain('normal mode')
+    }
+  })
+})
