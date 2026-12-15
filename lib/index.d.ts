@@ -20,7 +20,7 @@ interface OutputStyle {
   prompt: string;
 }
 /** The fixed MVP style ids. */
-type OutputStyleId = 'default' | 'adhd-friendly' | 'eli5' | 'bluf' | 'layers';
+type OutputStyleId = 'default' | 'adhd-friendly' | 'eli5' | 'bluf' | 'layers' | 'terse' | 'evidence';
 /** The fixed MVP style ids, in display order. */
 declare const OUTPUT_STYLE_IDS: readonly OutputStyleId[];
 /** The reserved `/style` token that restores the default style. */
@@ -92,7 +92,7 @@ interface ConversationMethod {
   description: string;
   prompt: string;
 }
-type ConversationMethodId = 'off' | 'interview' | 'feynman' | 'rubber-duck';
+type ConversationMethodId = 'off' | 'interview' | 'feynman' | 'rubber-duck' | 'red-team';
 declare const CONVERSATION_METHOD_IDS: readonly ConversationMethodId[];
 declare const CONVERSATION_METHODS: Readonly<Record<ConversationMethodId, ConversationMethod>>;
 declare function isConversationMethodId(value: string): value is ConversationMethodId;
@@ -187,6 +187,8 @@ declare const outputStyleViewSchema: z.ZodObject<{
       eli5: "eli5";
       bluf: "bluf";
       layers: "layers";
+      terse: "terse";
+      evidence: "evidence";
     }>;
     name: z.ZodString;
     description: z.ZodString;
@@ -197,6 +199,8 @@ declare const outputStyleViewSchema: z.ZodObject<{
     eli5: "eli5";
     bluf: "bluf";
     layers: "layers";
+    terse: "terse";
+    evidence: "evidence";
   }>;
   defaultMode: z.ZodString;
 }, z.core.$strip>;
@@ -208,6 +212,8 @@ declare const styleFoldStateSchema: z.ZodObject<{
     eli5: "eli5";
     bluf: "bluf";
     layers: "layers";
+    terse: "terse";
+    evidence: "evidence";
   }>;
   pending: z.ZodNullable<z.ZodObject<{
     commandId: z.ZodString;
@@ -217,6 +223,8 @@ declare const styleFoldStateSchema: z.ZodObject<{
       eli5: "eli5";
       bluf: "bluf";
       layers: "layers";
+      terse: "terse";
+      evidence: "evidence";
     }>;
   }, z.core.$strip>>;
 }, z.core.$strip>;
@@ -236,6 +244,7 @@ declare const conversationMethodViewSchema: z.ZodObject<{
       interview: "interview";
       feynman: "feynman";
       "rubber-duck": "rubber-duck";
+      "red-team": "red-team";
     }>;
     name: z.ZodString;
     description: z.ZodString;
@@ -245,6 +254,7 @@ declare const conversationMethodViewSchema: z.ZodObject<{
     interview: "interview";
     feynman: "feynman";
     "rubber-duck": "rubber-duck";
+    "red-team": "red-team";
   }>;
 }, z.core.$strip>;
 declare const methodFoldStateSchema: z.ZodObject<{
@@ -253,6 +263,7 @@ declare const methodFoldStateSchema: z.ZodObject<{
     interview: "interview";
     feynman: "feynman";
     "rubber-duck": "rubber-duck";
+    "red-team": "red-team";
   }>;
   pending: z.ZodNullable<z.ZodObject<{
     commandId: z.ZodString;
@@ -261,6 +272,7 @@ declare const methodFoldStateSchema: z.ZodObject<{
       interview: "interview";
       feynman: "feynman";
       "rubber-duck": "rubber-duck";
+      "red-team": "red-team";
     }>;
   }, z.core.$strip>>;
 }, z.core.$strip>;
